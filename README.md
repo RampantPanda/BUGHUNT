@@ -344,11 +344,24 @@ bindings. Both references are maintained manually; run
 `~/.config/waybar/cheatsheet.sh desktop` or `~/.config/waybar/cheatsheet.sh vm`
 to open either explicitly.
 
-`mango-neo` has different bindings: `Super+Space` opens Fuzzel, `Super+W`
-relaunches its 70%-width bar, `Super+H` opens the VM reference, `Alt+R` reloads
-Mango, `Alt+L`/`Super+L` run Hyprlock, and `Ctrl+Alt+Return` runs Alacritty.
-Consult its [keybinds.conf](mango-neo/.config/mango/cfg/keybinds.conf) or the
-active VM profile instead of applying the original table to every variant.
+`mango-neo` uses DMS for shell shortcuts: `Super+Space`/`Super+F` open its
+launcher, `Super+H` opens the live shortcut guide, `Super+N` opens notifications,
+and `Alt+L`/`Super+L` lock the screen. `Super+Ctrl+N` opens the notepad and
+`Super+Shift+E` opens the power menu. `Print` captures the full screen;
+`Ctrl+Print` selects a region. DMS must be installed and running for these.
+`Super+T` still opens Kitty, `Super+X` opens Geany, `Super+W` relaunches the
+70%-width Waybar, `Alt+R` reloads Mango, and `Ctrl+Alt+Return` opens Alacritty.
+
+Its [keybinds.conf](mango-neo/.config/mango/cfg/keybinds.conf) owns application,
+window, workspace, mouse and gesture shortcuts. The accompanying
+[dms/binds.conf](mango-neo/.config/mango/dms/binds.conf) supplies DMS controls and
+additional shortcuts without binding the same keys twice. The top-level config
+loads each file once. Keep this customized DMS file when running `dms setup`:
+regenerating the full defaults reintroduces conflicts. The guide uses `Super+H`
+because `Super+Shift+slash` collides with workspace 7 on the Finnish layout.
+After edits, check the active configuration with
+`mango -p -c ~/.config/mango/config.conf` and
+`dms keybinds show mangowc`. The VM profiles retain their separate bindings.
 
 | Keys | Action |
 | --- | --- |
