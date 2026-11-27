@@ -1,0 +1,24 @@
+/* Context menus matched to the current DMS charcoal and lime palette. */
+menupopup {
+  --panel-background-color: #2d3038 !important;
+  --panel-text-color: #ffffff !important;
+  --panel-border-color: #44474e !important;
+  --panel-separator-color: #44474e !important;
+  --panel-border-radius: 12px !important;
+  --panel-padding: 6px !important;
+
+  --menuitem-border-radius: 6px !important;
+  --menuitem-padding-block: 6px !important;
+  --menuitem-padding-inline: 12px !important;
+  --text-color-disabled: #9296a0 !important;
+}
+
+menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
+  background-color: #defba2 !important;
+  color: #10131a !important;
+}
+
+menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled])
+  > .menu-accel {
+  color: inherit !important;
+}
