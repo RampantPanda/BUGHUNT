@@ -4,10 +4,12 @@ import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 import "TagModel.js" as TagModel
+import "TagStyle.js" as TagStyle
 
 PluginComponent {
     id: root
 
+    readonly property var appearance: TagStyle.normalize(pluginData)
     readonly property var labels: TagModel.parseLabels(pluginData ? pluginData.labels : undefined)
     readonly property bool hideEmpty: !!(pluginData && pluginData.hideEmpty === true)
     readonly property bool showAll: !!(pluginData && pluginData.showAll === true)
@@ -37,6 +39,7 @@ PluginComponent {
         TagStrip {
             vertical: false
             stateModel: root.tagState
+            appearance: root.appearance
             thickness: root.widgetThickness
             labelSize: root.textSize > 0 ? root.textSize : Theme.fontSizeSmall
             statusText: root.statusLabel
@@ -48,6 +51,7 @@ PluginComponent {
         TagStrip {
             vertical: true
             stateModel: root.tagState
+            appearance: root.appearance
             thickness: root.widgetThickness
             labelSize: root.textSize > 0 ? root.textSize : Theme.fontSizeSmall
             statusText: root.statusLabel

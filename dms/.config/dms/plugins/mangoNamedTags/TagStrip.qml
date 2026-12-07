@@ -1,9 +1,11 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import "TagStyle.js" as TagStyle
 
 Grid {
     id: strip
+    property var appearance: TagStyle.normalize(null)
     property bool vertical: false
     property var stateModel: ({ records: {}, slotCount: 0, visibleCount: 0 })
     property real thickness: 28
@@ -12,7 +14,7 @@ Grid {
     signal activated(int tagIndex, bool toggle)
 
     columns: vertical ? 1 : Math.max(1, stateModel.slotCount)
-    spacing: 3
+    spacing: appearance.spacing
 
     // The number of slots changes only when the output's tag inventory
     // changes. Occupancy and focus update existing delegates in place.
@@ -21,6 +23,7 @@ Grid {
         delegate: TagButton {
             required property int index
             tag: strip.stateModel.records[index] || null
+            appearance: strip.appearance
             vertical: strip.vertical
             thickness: strip.thickness
             labelSize: strip.labelSize

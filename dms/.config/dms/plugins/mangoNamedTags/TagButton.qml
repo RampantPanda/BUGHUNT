@@ -1,33 +1,61 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import "TagStyle.js" as TagStyle
 
 Rectangle {
     id: button
     property var tag: null
+    property var appearance: TagStyle.normalize(null)
     property bool vertical: false
     property real thickness: 28
     property real labelSize: Theme.fontSizeSmall
     signal activated(bool toggle)
 
-    readonly property color accent: Theme.primary
-    readonly property color normalText: Theme.widgetTextColor || Theme.surfaceText
+    readonly property color primaryColor: appearance.primaryOverride || Theme.primary
+    readonly property color surfaceColor: appearance.surfaceOverride || Theme.surface || Theme.chipSurface
+    readonly property color secondaryColor: appearance.secondaryOverride || Theme.secondary || Theme.surfaceVariantText
     readonly property color urgentColor: Theme.error || "#e38c70"
     readonly property real crossSize: Math.max(1, thickness - 4)
     readonly property bool tagActive: tag !== null && tag.active
     readonly property bool tagUrgent: tag !== null && tag.urgent
-    readonly property bool tagOccupied: tag !== null && tag.occupied
+    readonly property var presentation: TagStyle.presentation(tag, appearance.activeStyle)
+
+    function roleColor(role) {
+        switch (role) {
+        case "primary": return primaryColor;
+        case "surface": return surfaceColor;
+        case "error": return urgentColor;
+        default: return secondaryColor;
+        }
+    }
 
     visible: tag !== null && tag.visible
     enabled: visible
-    width: vertical ? crossSize : Math.max(crossSize, Math.min(180, label.implicitWidth + 14))
+    width: vertical ? crossSize : Math.max(crossSize, Math.min(180, label.implicitWidth + 2 * appearance.padding))
     height: crossSize
-    radius: Math.min(6, height / 3)
-    color: mouse.pressed || mouse.containsMouse || tagActive
-        ? Qt.rgba(accent.r, accent.g, accent.b, mouse.pressed ? 0.24 : 0.12)
-        : "transparent"
-    border.width: tagActive || tagUrgent ? 1 : 0
-    border.color: tagUrgent ? urgentColor : accent
+    radius: Math.min(appearance.radius, height / 2)
+    color: roleColor(presentation.fill)
+    border.width: presentation.outline ? Math.min(appearance.borderWidth, Math.floor(height / 2)) : 0
+    border.color: roleColor(presentation.border)
+
+    Rectangle {
+        anchors.fill: parent
+        radius: parent.radius
+        color: button.roleColor(button.presentation.text)
+        opacity: mouse.pressed ? 0.15 : mouse.containsMouse ? 0.08 : 0
+    }
+
+    Rectangle {
+        visible: button.presentation.underline
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Math.min(2, parent.height / 4)
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Math.max(0, parent.width - 2 * Math.min(6, parent.width / 4))
+        height: Math.min(parent.height / 4, Math.max(1, button.appearance.borderWidth))
+        radius: height / 2
+        color: button.tagUrgent ? button.urgentColor : button.primaryColor
+    }
 
     Accessible.role: Accessible.Button
     Accessible.name: tag ? "Tag " + (tag.index + 1) + ": " + tag.label
@@ -38,16 +66,24 @@ Rectangle {
     StyledText {
         id: label
         anchors.centerIn: parent
-        width: Math.max(0, parent.width - (button.vertical ? 4 : 12))
+        width: Math.max(0, parent.width - (button.vertical ? 4 : 2 * button.appearance.padding))
         text: button.tag ? button.tag.label : ""
         textFormat: Text.PlainText
         elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
-        font.pixelSize: Math.max(1, Math.min(button.labelSize, button.height - 4))
+        font.pixelSize: Math.max(1, Math.min(button.appearance.fontSize || button.labelSize, button.height - 4))
         // Keep the same font weight for stable button widths on focus changes.
         font.weight: Font.Medium
-        color: button.tagUrgent ? button.urgentColor : button.tagActive ? button.accent : button.normalText
-        opacity: button.tagActive || button.tagOccupied || button.tagUrgent ? 1 : mouse.containsMouse ? 0.85 : 0.5
+        color: button.roleColor(button.presentation.text)
+        opacity: button.presentation.empty ? button.appearance.emptyOpacity : 1
+    }
+
+    Binding {
+        target: label
+        property: "font.family"
+        value: button.appearance.fontFamily
+        when: button.appearance.fontFamily.length > 0
+        restoreMode: Binding.RestoreBindingOrValue
     }
 
     MouseArea {

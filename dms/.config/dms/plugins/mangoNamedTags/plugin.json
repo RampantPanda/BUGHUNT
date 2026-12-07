@@ -2,7 +2,7 @@
   "id": "mangoNamedTags",
   "name": "Mango Named Tags",
   "description": "Clickable custom tag labels for MangoWM.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": "Local",
   "icon": "workspaces",
   "type": "widget",

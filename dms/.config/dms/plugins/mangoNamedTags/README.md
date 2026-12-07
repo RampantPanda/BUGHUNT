@@ -1,6 +1,6 @@
 # Mango Named Tags for Dux Modular Shell (DMS)
 
-Version 0.2.1. A local bar widget for MangoWM using DMS's native MangoService
+Version 0.3.0. A local bar widget for MangoWM using DMS's native MangoService
 for event-driven tag state and normal tag switching. Target: DMS 2.x; the
 native MangoService in DMS 1.6 may also work, but is not tested.
 
@@ -22,8 +22,7 @@ Workspaces widget only after the new one works.
 
 ## Upgrade from earlier versions
 
-The plugin ID and the existing settings keys (labels and hideEmpty) are
-unchanged. Back up the old plugin outside of the plugins directory, then
+The plugin ID and all existing settings keys are unchanged. Back up the old plugin outside of the plugins directory, then
 extract the new archive over the old one:
 
     mkdir -p ~/.local/state/dms
@@ -53,6 +52,32 @@ Use Unicode/Nerd Font glyphs if the configured bar font contains them.
 Labels are displayed as plain text. Long names are shortened to fit the
 button; use short names or glyphs on vertical bars.
 
+## Appearance settings (new in 0.3.0)
+
+Open the Mango Named Tags plugin settings panel to adjust:
+
+- Active tag style: solid (default), outline, underline, or text only.
+- Corner radius, tag spacing, horizontal padding, border width.
+- Empty tag text opacity (100% by default).
+- Font family and font size (blank family and size 0 inherit DMS).
+- Optional primary, surface and secondary color overrides (#RRGGBB).
+  Blank or invalid overrides use the current DMS theme. Leave all three
+  blank to follow Matugen automatically.
+
+The colors are live bindings to DMS's Theme singleton, not copies of
+generated Matugen files. The default solid style gives:
+
+| State | Background | Text | Border |
+| --- | --- | --- | --- |
+| Active | Primary | Surface | Surface |
+| Occupied, inactive | Surface | Primary | Primary |
+| Empty | Surface | Secondary | None |
+
+Urgent tags use the theme error color for their border and, when
+inactive, their text. Active urgent tags retain contrast with surface
+text on a primary background. For alternative active styles, the
+occupied and empty styles are unchanged.
+
 ## Changes in 0.2.1
 
 Fixed incorrect active highlighting caused by mixing raw Mango IPC tag
@@ -64,9 +89,8 @@ settings are unchanged.
 
 - Left-click selects a tag.
 - Right-click toggles a tag in the current view.
-- Active tags have a theme-colored outline and subtle fill, occupied tags
-  have normal text, and empty tags use dimmed text. Urgent tags use the
-  theme's error color (with an orange fallback).
+- Appearance follows the DMS palette unless an explicit color override
+  is configured. See Appearance settings above.
 - Both bar orientations use the same reusable tag button, scaled to the
   host's bar thickness and text size.
 - Up to 31 tags are supported. Only actual tags reported by MangoService
@@ -114,12 +138,12 @@ location. Rescan/reload DMS. No core DMS files were changed.
 
 ## Validation
 
-The manifest and archive contents were validated. The pure tag logic passed
-15 Node regression tests, including active+urgent, empty labels, sparse
+The manifest and archive contents were validated. All 22 Node tests passed: 7
+style tests and 15 tag-model regression tests, including active+urgent, empty labels, sparse
 and invalid tag inventories, monitor targeting, mask construction, and
 last-active-tag protection. Run them with Node 18 or later:
 
-    node --test tests/tag-model.test.cjs
+    node --test tests/*.test.cjs
 
 The QML was reviewed against DMS's documented widget API and available
 MangoService source, but no working QML linter or live Mango/DMS session
