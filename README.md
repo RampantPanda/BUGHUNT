@@ -55,6 +55,7 @@ Keep the checkout wherever you install it; the examples use `~/dotfiles`.
 | `mpd` | Music Player Daemon configuration with PipeWire output; runtime data stays local |
 | `rmpc` | Terminal MPD client configuration and BUGHUNT theme using terminal ANSI colors |
 | `icons-neo` | Neo-Wire icon theme |
+| `firefox` | Charcoal and lime context menus for an existing Firefox profile |
 | `thunderbird` | Thunderbird UI stylesheet for an existing profile |
 
 Neo variants are also supplied for `colors`, `eww`, `fastfetch`, `fuzzel`, `gtk`,
@@ -502,6 +503,14 @@ The optional Starship config supplies the prompt's colors and segments. The
 included Fish config initializes Starship and runs Fastfetch in interactive
 shells; install both when stowing `fish`. Other shells need their own startup
 integration.
+
+Firefox's [userChrome.css](firefox/.config/mozilla/firefox/456te891.default-release/chrome/userChrome.css)
+gives context menus charcoal surfaces, rounded corners, and lime highlights using
+a fixed snapshot of the DMS palette. The accompanying `user.js` enables custom UI
+styles at startup. The checked-in profile name is personal: use `about:support`
+to find your existing profile, merge the CSS and preference into any existing
+files, then fully quit and reopen Firefox. Do not stow this package into a
+different profile name to create or select your browser profile.
 
 Thunderbird's [userChrome.css](thunderbird/.config/thunderbird/f12qqs1c.default-release/chrome/userChrome.css)
 themes the application UI. The checked-in profile name is personal; copy the CSS
