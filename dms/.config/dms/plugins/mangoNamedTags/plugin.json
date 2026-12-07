@@ -1,0 +1,19 @@
+{
+  "id": "mangoNamedTags",
+  "name": "Mango Named Tags",
+  "description": "Clickable custom tag labels for MangoWM.",
+  "version": "0.2.1",
+  "author": "Local",
+  "icon": "workspaces",
+  "type": "widget",
+  "component": "./NamedTags.qml",
+  "settings": "./NamedTagsSettings.qml",
+  "capabilities": [
+    "dankbar-widget"
+  ],
+  "permissions": [
+    "settings_read",
+    "settings_write",
+    "process"
+  ]
+}

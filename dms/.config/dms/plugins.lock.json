@@ -1,19 +1,9 @@
 {
   "lockfileVersion": 1,
   "plugins": {
-    "dankKDEConnect": {
-      "repo": "https://github.com/duxlabs-dev/dux-plugins",
-      "path": "DankKDEConnect",
-      "commit": "7a964dad725964550734e43dbbcf88c72829d847"
-    },
     "dankscale": {
       "repo": "https://github.com/dwright134/dms-dankscale",
       "commit": "fb21277e45a2c77eeb53de48a2008f07ea6892aa"
-    },
-    "emojiPicker": {
-      "repo": "https://github.com/hthienloc/dms-plugins",
-      "path": "emojiPicker",
-      "commit": "e12fe2f7da3d97e08ab2032f6c943e18480779b5"
     }
   }
 }

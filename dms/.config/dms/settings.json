@@ -28,7 +28,7 @@
         "launcherButton",
         {
           "id": "workspaceSwitcher",
-          "enabled": true,
+          "enabled": false,
           "workspaceIndicatorStyle": "dots",
           "workspaceFocusedBorderEnabled": true,
           "showWorkspacePadding": true,
@@ -39,12 +39,17 @@
           "workspaceUnfocusedColorMode": "schh",
           "workspaceIndicatorCompact": false,
           "showWorkspaceApps": false,
-          "workspaceOccupiedColorMode": "secondaryContainer"
+          "workspaceOccupiedColorMode": "secondaryContainer",
+          "overflowMode": "bar"
         },
         {
           "id": "focusedWindow",
           "enabled": false,
           "focusedWindowShowIcon": true
+        },
+        {
+          "id": "mangoNamedTags",
+          "enabled": true
         }
       ],
       "centerWidgets": [
@@ -79,7 +84,7 @@
         }
       ],
       "spacing": 4,
-      "innerPadding": -2,
+      "innerPadding": 0,
       "barInsetPadding": -1,
       "barLengthPadding": 0,
       "barLengthMode": "full",
@@ -473,7 +478,38 @@
     }
   },
   "launcherStyle": "island",
-  "desktopWidgetInstances": [],
+  "desktopWidgetInstances": [
+    {
+      "id": "dw_1796621378553_c8dg5dlqf",
+      "widgetType": "systemMonitor",
+      "name": "System Monitor",
+      "enabled": false,
+      "config": {
+        "showHeader": true,
+        "transparency": 0.8,
+        "colorMode": "primary",
+        "customColor": "#ffffff",
+        "showCpu": true,
+        "showCpuGraph": true,
+        "showCpuTemp": true,
+        "showGpuTemp": false,
+        "gpuPciId": "",
+        "showMemory": true,
+        "showMemoryGraph": true,
+        "showNetwork": true,
+        "showNetworkGraph": true,
+        "showDisk": true,
+        "showTopProcesses": false,
+        "topProcessCount": 3,
+        "topProcessSortBy": "cpu",
+        "layoutMode": "auto",
+        "graphInterval": 60,
+        "displayPreferences": [
+          "all"
+        ]
+      }
+    }
+  ],
   "osdPosition": 4,
   "lockScreenWidgetInstances": [
     {
@@ -667,8 +703,8 @@
   "blurLayerOutlineOpacity": 0,
   "radiusMode": "scale",
   "mangoLayoutRadiusOverride": -1,
-  "wallpaperFillMode": "Fit",
-  "matugenSpec": "2021",
+  "wallpaperFillMode": "Fill",
+  "matugenSpec": "dms",
   "cursorSettings": {
     "theme": "capitaine-cursors",
     "size": 32,

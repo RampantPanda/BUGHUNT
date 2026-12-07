@@ -1,5 +1,11 @@
 {
   "emojiPicker": {
     "enabled": false
+  },
+  "mangoNamedTags": {
+    "enabled": true,
+    "labels": "BRWS, TEXT, PICS, FILE, TERM, MAIL, CHAT, MSIC, VDEO, MISC, AUX1, AUX2",
+    "hideEmpty": false,
+    "showAll": true
   }
 }
