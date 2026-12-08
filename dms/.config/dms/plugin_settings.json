@@ -4,8 +4,9 @@
   },
   "mangoNamedTags": {
     "enabled": true,
-    "labels": "BRWS, TEXT, PICS, FILE, TERM, MAIL, CHAT, MSIC, VDEO, MISC, AUX1, AUX2",
+    "labels": "BRWS, TEXT, WORK, FILE, TERM, MAIL, CHAT, MSIC, VDEO, MISC, AUX1, AUX2",
     "hideEmpty": false,
-    "showAll": true
+    "showAll": true,
+    "emptyOpacity": 58
   }
 }
