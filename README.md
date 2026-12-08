@@ -476,6 +476,18 @@ actions to populate the database after adding music. The bar's MPD click helper
 focuses an already running window titled `rmpc`. The BUGHUNT rmpc theme uses
 terminal ANSI colors, so it follows Kitty's selected palette.
 
+With `bin` stowed, `~/.local/share/bin/rmpc-play-combat`, `rmpc-play-general`,
+`rmpc-play-horror`, and `rmpc-play-techno` load the matching `CP2020-*.m3u8`
+files from `~/Music/playlists`. The active Neo desktop binds these to
+**Alt+C**, **Alt+G**, **Alt+H**, and **Alt+T** respectively (reload with **Alt+R**).
+`~/.local/share/bin/rmpc-play-white-bat-horror` loads `White-Bat-Horror.m3u8`.
+Each launcher replaces the current queue, enables random playback, starts
+playback and immediately skips to a random next track. An existing rmpc
+instance updates automatically; a new Kitty window opens only when rmpc is
+not running for the current user. The shared `rmpc-play-playlist` helper also accepts
+a playlist filename or absolute path; it reads M3U8 entries directly and
+converts absolute paths under `~/Music` to MPD music-directory paths.
+
 Only MPD configuration is versioned. Its database (`mpd.db`), playback state
 (`mpdstate`), PID files, and playlists are machine-local and are not pushed to
 the remote repository. They remain on disk when excluded from Git.

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Replace the MPD queue from a local M3U8 playlist, reusing an existing rmpc.
+set -euo pipefail
+
+if [[ $# != 1 ]]; then
+    echo "Usage: ${0##*/} PLAYLIST.m3u8" >&2
+    exit 2
+fi
+playlist=$1
+[[ $playlist == /* ]] || playlist="$HOME/Music/playlists/$playlist"
+if [[ ! -r $playlist ]]; then
+    echo "Cannot read playlist: $playlist" >&2
+    exit 1
+fi
+command -v rmpc >/dev/null
+command -v kitty >/dev/null
+
+tracks=()
+while IFS= read -r track || [[ -n $track ]]; do
+    track=${track#$'\xef\xbb\xbf'}
+    track=${track%$'\r'}
+    [[ -z $track || $track == \#* ]] && continue
+    # MPD's music_directory is ~/Music; preserve spaces and Unicode.
+    track=${track#"$HOME/Music/"}
+    tracks+=("$track")
+done < "$playlist"
+if (( ${#tracks[@]} == 0 )); then
+    echo "Playlist contains no tracks: $playlist" >&2
+    exit 1
+fi
+
+rmpc clear
+rmpc add -- "${tracks[@]}"
+rmpc random on
+rmpc play 0
+rmpc next
+# The running client reflects MPD's updated queue automatically. Check after
+# the short-lived rmpc commands above have exited.
+if pgrep -u "$UID" -x rmpc >/dev/null; then
+    exit 0
+fi
+exec kitty --title rmpc rmpc
