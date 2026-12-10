@@ -2,6 +2,14 @@
 # Replace the MPD queue from a local M3U8 playlist, reusing an existing rmpc.
 set -euo pipefail
 
+fail() {
+    echo "$1" >&2
+    if command -v notify-send >/dev/null; then
+        notify-send -u critical "Playlist playback failed" "$1" || true
+    fi
+    exit 1
+}
+
 if [[ $# != 1 ]]; then
     echo "Usage: ${0##*/} PLAYLIST.m3u8" >&2
     exit 2
@@ -9,11 +17,13 @@ fi
 playlist=$1
 [[ $playlist == /* ]] || playlist="$HOME/Music/playlists/$playlist"
 if [[ ! -r $playlist ]]; then
-    echo "Cannot read playlist: $playlist" >&2
-    exit 1
+    fail "Cannot read playlist: $playlist"
 fi
 command -v rmpc >/dev/null
 command -v kitty >/dev/null
+command -v flock >/dev/null
+lock_dir=${XDG_RUNTIME_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/rmpc-launcher}
+mkdir -p -- "$lock_dir"
 
 tracks=()
 while IFS= read -r track || [[ -n $track ]]; do
@@ -22,21 +32,44 @@ while IFS= read -r track || [[ -n $track ]]; do
     [[ -z $track || $track == \#* ]] && continue
     # MPD's music_directory is ~/Music; preserve spaces and Unicode.
     track=${track#"$HOME/Music/"}
+    if [[ $track != *://* ]]; then
+        local_path=$track
+        [[ $local_path == /* ]] || local_path="$HOME/Music/$local_path"
+        [[ -r $local_path ]] || fail "Track is missing or unreadable: $local_path. Update the playlist after renaming music files."
+    fi
     tracks+=("$track")
 done < "$playlist"
 if (( ${#tracks[@]} == 0 )); then
-    echo "Playlist contains no tracks: $playlist" >&2
-    exit 1
+    fail "Playlist contains no tracks: $playlist"
 fi
 
+# Keep overlapping shortcut presses from interleaving queue commands.
+exec 9>"$lock_dir/rmpc-playlist.lock"
+flock 9
 rmpc clear
 rmpc add -- "${tracks[@]}"
 rmpc random on
 rmpc play 0
 rmpc next
+flock -u 9
+exec 9>&-
+# Prefer the compositor's window list when an existing client is visible there.
+if command -v mmsg >/dev/null && command -v jq >/dev/null; then
+    window_id=$(mmsg get all-clients 2>/dev/null |
+        jq -r '[.clients[]? | select(.title == "rmpc") | .id][0] // empty') || window_id=
+    if [[ -n $window_id ]]; then
+        mmsg dispatch focusid "client,$window_id" >/dev/null 2>&1 || true
+        exit 0
+    fi
+fi
 # The running client reflects MPD's updated queue automatically. Check after
 # the short-lived rmpc commands above have exited.
 if pgrep -u "$UID" -x rmpc >/dev/null; then
     exit 0
 fi
-exec kitty --title rmpc rmpc
+# Hold a separate lock throughout Kitty's lifetime, including startup before
+# rmpc is visible to pgrep. A busy lock means another launcher owns the window.
+flock -n -E 42 "$lock_dir/rmpc-window.lock" kitty --title rmpc rmpc && exit 0
+status=$?
+[[ $status == 42 ]] && exit 0
+exit "$status"

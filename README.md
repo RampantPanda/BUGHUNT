@@ -480,6 +480,7 @@ With `bin` stowed, `~/.local/share/bin/rmpc-play-combat`, `rmpc-play-general`,
 `rmpc-play-horror`, and `rmpc-play-techno` load the matching `CP2020-*.m3u8`
 files from `~/Music/playlists`. The active Neo desktop binds these to
 **Alt+C**, **Alt+G**, **Alt+H**, and **Alt+T** respectively (reload with **Alt+R**).
+**Alt+P** toggles pause/play, and **Alt+N** skips to the next track.
 `~/.local/share/bin/rmpc-play-white-bat-horror` loads `White-Bat-Horror.m3u8`.
 Each launcher replaces the current queue, enables random playback, starts
 playback and immediately skips to a random next track. An existing rmpc
