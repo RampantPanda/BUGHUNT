@@ -58,6 +58,11 @@
         "weather"
       ],
       "rightWidgets": [
+        {
+          "id": "syncthingStatus",
+          "enabled": true,
+          "overflowMode": "bar"
+        },
         "systemTray",
         "clipboard",
         "cpuUsage",

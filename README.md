@@ -54,6 +54,7 @@ Keep the checkout wherever you install it; the examples use `~/dotfiles`.
 | `fish` | Interactive Fish startup with Starship and Fastfetch, plus Copilot completions |
 | `mpd` | Music Player Daemon configuration with PipeWire output; runtime data stays local |
 | `rmpc` | Terminal MPD client configuration and BUGHUNT theme using terminal ANSI colors |
+| `dms` | Dux shell settings, Mango Named Tags, and the [Syncthing Status bar plugin](dms/.config/dms/plugins/syncthingStatus/README.md) |
 | `icons-neo` | Neo-Wire icon theme |
 | `firefox` | Charcoal and lime context menus for an existing Firefox profile |
 | `thunderbird` | Thunderbird UI stylesheet for an existing profile |

@@ -1,0 +1,14 @@
+{
+  "id": "syncthingStatus",
+  "name": "Syncthing Status",
+  "description": "Syncthing folder health, sync progress, and connected devices in the bar.",
+  "version": "1.0.0",
+  "author": "Local",
+  "icon": "sync",
+  "type": "widget",
+  "component": "./SyncthingStatus.qml",
+  "settings": "./SyncthingSettings.qml",
+  "requires_dms": ">=2.0.0",
+  "capabilities": ["dankbar-widget"],
+  "permissions": ["settings_read", "settings_write", "process", "network"]
+}

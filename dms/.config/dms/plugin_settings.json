@@ -8,5 +8,8 @@
     "hideEmpty": false,
     "showAll": true,
     "emptyOpacity": 58
+  },
+  "syncthingStatus": {
+    "enabled": true
   }
 }
